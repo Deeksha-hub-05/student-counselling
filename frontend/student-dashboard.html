@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Counseling App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Student Counseling</div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="studentName">Student</a></li>
+                    <li><a href="#" id="logoutBtn">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="sidebar">
+                <ul>
+                    <li><a href="#" class="active" data-tab="personal">Personal Information</a></li>
+                    <li><a href="#" data-tab="academic">Academic Details</a></li>
+                    <li><a href="#" data-tab="branch">Branch Allocation</a></li>
+                    <li><a href="#" data-tab="payment">Payment</a></li>
+                    <li><a href="#" data-tab="offer">Offer Letter</a></li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <!-- Personal Information Tab -->
+                <div id="personal-tab" class="tab-content active">
+                    <h2>Personal Information</h2>
+                    <form id="personalForm" class="card">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="parentName">Parent/Guardian Name</label>
+                            <input type="text" id="parentName" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Information</button>
+                    </form>
+                </div>
+
+                <!-- Academic Details Tab -->
+                <div id="academic-tab" class="tab-content">
+                    <h2>Academic Details</h2>
+                    <form id="academicForm" class="card">
+                        <h3>High School Marks</h3>
+                        <div class="form-group">
+                            <label for="hsMath">Mathematics</label>
+                            <input type="number" id="hsMath" class="form-control" min="0" max="100" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hsScience">Science</label>
+                            <input type="number" id="hsScience" class="form-control" min="0" max="100" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hsEnglish">English</label>
+                            <input type="number" id="hsEnglish" class="form-control" min="0" max="100" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hsHindi">Hindi</label>
+                            <input type="number" id="hsHindi" class="form-control" min="0" max="100" step="0.01" required>
+                        </div>
+
+                        <h3>10+2 Marks</h3>
+                        <div class="form-group">
+                            <label for="twelvePhysics">Physics</label>
+                            <input type="number" id="twelvePhysics" class="form-control" min="0" max="100" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="twelveChemistry">Chemistry</label>
+                            <input type="number" id="twelveChemistry" class="form-control" min="0" max="100" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="twelveMath">Mathematics</label>
+                            <input type="number" id="twelveMath" class="form-control" min="0" max="100" step="0.01" required>
+                        </div>
+
+                        <h3>Branch Preferences</h3>
+                        <div class="form-group">
+                            <label for="branchChoice1">First Choice</label>
+                            <select id="branchChoice1" class="form-control" required>
+                                <option value="">Select Branch</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                <option value="Electrical Engineering">Electrical Engineering</option>
+                                <option value="Civil Engineering">Civil Engineering</option>
+                                <option value="Electronics Engineering">Electronics Engineering</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="branchChoice2">Second Choice</label>
+                            <select id="branchChoice2" class="form-control" required>
+                                <option value="">Select Branch</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                <option value="Electrical Engineering">Electrical Engineering</option>
+                                <option value="Civil Engineering">Civil Engineering</option>
+                                <option value="Electronics Engineering">Electronics Engineering</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Academic Details</button>
+                    </form>
+                </div>
+
+                <!-- Branch Allocation Tab -->
+                <div id="branch-tab" class="tab-content">
+                    <h2>Branch Allocation</h2>
+                    <div id="branchInfo">
+                        <div class="card">
+                            <p>Your academic details are being processed. Branch allocation will be displayed here once completed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Tab -->
+                <div id="payment-tab" class="tab-content">
+                    <h2>Payment</h2>
+                    <div id="paymentInfo">
+                        <div class="card">
+                            <h3>Payment Information</h3>
+                            <div class="alert alert-info">
+                                <p>Payment details will be available after you accept your allocated branch.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Letter Tab -->
+                <div id="offer-tab" class="tab-content">
+                    <h2>Offer Letter</h2>
+                    <div id="offerInfo">
+                        <div class="card">
+                            <p>Your offer letter will be generated after payment verification.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

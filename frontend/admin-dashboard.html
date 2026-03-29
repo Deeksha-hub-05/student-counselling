@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Counseling App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Student Counseling</div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="adminName">Admin</a></li>
+                    <li><a href="#" id="adminLogoutBtn">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="sidebar">
+                <ul>
+                    <li><a href="#" class="active" data-tab="students">Students List</a></li>
+                    <li><a href="#" data-tab="allocation">Branch Allocation</a></li>
+                    <li><a href="#" data-tab="payments">Payment Verification</a></li>
+                    <li><a href="#" data-tab="offer">Generate Offer Letters</a></li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <!-- Students List Tab -->
+                <div id="students-tab" class="tab-content active">
+                    <h2>Students List</h2>
+                    <div class="table-container">
+                        <table class="table" id="studentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>10+2 Total</th>
+                                    <th>Choice 1</th>
+                                    <th>Choice 2</th>
+                                    <th>Allocated Branch</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Branch Allocation Tab -->
+                <div id="allocation-tab" class="tab-content">
+                    <h2>Branch Allocation</h2>
+                    <div class="card">
+                        <h3 class="card-title">Allocate Branches</h3>
+                        <p>Students will be allocated branches based on their rank and preferences.</p>
+                        <button id="allocateBranchesBtn" class="btn btn-primary">Allocate Branches</button>
+                    </div>
+                    <div id="allocationResults" class="mt-3">
+                    </div>
+                </div>
+
+                <!-- Payment Verification Tab -->
+                <div id="payments-tab" class="tab-content">
+                    <h2>Payment Verification</h2>
+                    <div class="table-container">
+                        <table class="table" id="paymentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Allocated Branch</th>
+                                    <th>Payment Status</th>
+                                    <th>Transaction ID</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Payment data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Data Management Section -->
+                <div class="card mt-4">
+                    <h3 class="card-title">Data Management</h3>
+                    <p>Danger zone: These actions cannot be undone.</p>
+                    <div class="d-flex gap-2 mt-2">
+                        <button class="btn btn-danger" onclick="clearAllData()">
+                            Clear All Student Data
+                        </button>
+                        <button class="btn btn-warning" onclick="resetSampleData()">
+                            Reset to Sample Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Generate Offer Letters Tab -->
+                <div id="offer-tab" class="tab-content">
+                    <h2>Generate Offer Letters</h2>
+                    <div class="card">
+                        <h3 class="card-title">Verified Payments</h3>
+                        <p>Generate offer letters for students with verified payments.</p>
+                        <button id="generateOffersBtn" class="btn btn-success">Generate Offer Letters</button>
+                    </div>
+                    <div id="offerResults" class="mt-3">
+                        <!-- Offer generation results will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        function clearAllData() {
+            if (confirm('Are you sure you want to delete ALL student data? This action cannot be undone!')) {
+                localStorage.removeItem('students');
+                localStorage.removeItem('academicData');
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('currentAdmin');
+                alert('All data has been cleared!');
+                location.reload();
+            }
+        }
+
+        function resetSampleData() {
+            if (confirm('Reset to sample data? This will replace all current data.')) {
+                localStorage.clear();
+                // Reinitialize with sample data
+                if (typeof DB !== 'undefined') {
+                    DB.init();
+                }
+                alert('Data reset to sample values!');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
